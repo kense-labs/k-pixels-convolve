@@ -1,7 +1,7 @@
 namespace pixels_convolve;
 
 import std;
-import .internal.core;
+import .internal.pixels_convolve_core;
 
 struct KernelSpec {
     width:      i64  = 4,
@@ -40,14 +40,14 @@ fn apply_kernel(req: KernelSpec&, fill_value: i64) -> ConvolveResult {
     for dy in -1..2 {
         for dx in -1..2 {
             let wt = if dx == 0 && dy == 0 { req.center_w } else { req.neighbor_w };
-            sum_center += wt * core::fetch_px(req.width, req.height, cx + dx, cy + dy, fill_value, req.zero_pad);
-            sum_corner += wt * core::fetch_px(req.width, req.height, dx, dy, fill_value, req.zero_pad);
+            sum_center += wt * pixels_convolve_core::fetch_px(req.width, req.height, cx + dx, cy + dy, fill_value, req.zero_pad);
+            sum_corner += wt * pixels_convolve_core::fetch_px(req.width, req.height, dx, dy, fill_value, req.zero_pad);
         }
     }
     return ConvolveResult {
         ok:         true,
         rc:         0,
-        center_out: core::clamp_i64(sum_center / req.divisor, 0, 255),
-        corner_out: core::clamp_i64(sum_corner / req.divisor, 0, 255),
+        center_out: pixels_convolve_core::clamp_i64(sum_center / req.divisor, 0, 255),
+        corner_out: pixels_convolve_core::clamp_i64(sum_corner / req.divisor, 0, 255),
     };
 }

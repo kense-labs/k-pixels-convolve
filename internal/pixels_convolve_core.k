@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_convolve_core;
 
 import std;
 
