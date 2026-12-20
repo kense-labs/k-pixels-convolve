@@ -1,6 +1,6 @@
 # k-pixels-convolve
 
-K1426 · 通用卷积 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1426 · 通用卷积 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 通用 3x3 二维图像卷积算子，支持夹紧/补零边界策略与除数非零保护，校验恒等核与常量图响应。
 
@@ -11,7 +11,7 @@ K1426 · 通用卷积 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_convolve;`：
 
 ```sh
-k add kense-labs/k-pixels-convolve --version "^0.1.0"
+k add kense-labs/k-pixels-convolve --version "^0.1.1"
 k lock
 k audit
 ```
