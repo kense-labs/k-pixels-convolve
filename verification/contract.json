@@ -2,7 +2,7 @@
   "scope": "纯 K 通用 3x3 二维图像卷积算子，支持夹紧/补零边界策略与除数非零保护，校验恒等核与常量图响应。",
   "domain": "核除数(0/1/9)、尺寸与边界策略共 24 组卷积验证。",
   "mutant": [
-    "    if req.divisor == 0 {",
-    "    if req.divisor < 0 {"
+    "    if req.width <= 0 || req.height <= 0 || req.width > 512 || req.height > 512 {",
+    "    if req.width < 0 || req.height <= 0 || req.width > 512 || req.height > 512 {"
   ]
 }
