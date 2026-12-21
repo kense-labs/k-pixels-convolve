@@ -19,14 +19,14 @@ struct ConvolveResult {
     corner_out: i64  = 0,
 }
 
-fn convolve_diagnostic(rc: i64) -> const u8[:] {
+inline fn convolve_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_image_dimensions"; }
     if rc == 2 { return "zero_kernel_divisor"; }
     return "unknown_error";
 }
 
-fn apply_kernel(req: KernelSpec&, fill_value: i64) -> ConvolveResult {
+inline fn apply_kernel(req: KernelSpec&, fill_value: i64) -> ConvolveResult {
     if req.width <= 0 || req.height <= 0 || req.width > 512 || req.height > 512 {
         return ConvolveResult { ok: false, rc: 1, .. };
     }
